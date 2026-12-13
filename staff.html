@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Staff login | Helixa Diagnostics Services</title>
+<style>
+  :root { --navy: #14317a; --blue: #1f5fc4; --green: #4caf2a; --ink: #1d2433; --muted: #5b6475; --line: #e3e7ef; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #f5f7fb; }
+  .bar { height: 6px; background: linear-gradient(90deg, var(--navy), var(--blue) 70%, var(--green)); }
+  main { max-width: 400px; margin: 0 auto; padding: 24px 16px 48px; }
+  .logo { display: block; width: 100%; max-width: 280px; margin: 0 auto 20px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  h1 { font-size: 20px; margin: 0 0 4px; color: var(--navy); }
+  p { margin: 0 0 16px; color: var(--muted); line-height: 1.5; font-size: 14px; }
+  label { display: block; font-weight: 600; margin: 16px 0 6px; font-size: 14px; }
+  input { width: 100%; font-size: 18px; padding: 12px; border: 1px solid #c9d0dc; border-radius: 8px; }
+  input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  button { width: 100%; font-size: 16px; font-weight: 600; padding: 14px; margin-top: 20px; border: 0; border-radius: 8px; background: var(--navy); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .error { color: #b3261e; margin: 12px 0 0; font-size: 14px; }
+  .back { display: block; text-align: center; margin-top: 20px; font-size: 14px; color: var(--muted); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<main>
+  <img class="logo" src="logo.png" alt="Helixa Diagnostics Services">
+  <form class="card" id="f">
+    <h1>Staff login</h1>
+    <p>Upload reports, release them and send WhatsApp messages.</p>
+    <label for="sid">Staff ID</label>
+    <input id="sid" autocomplete="username" autocapitalize="characters" required>
+    <label for="pin">PIN</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required minlength="4">
+    <button id="go">Log in</button>
+    <p class="error" id="err" role="alert" hidden></p>
+  </form>
+  <a class="back" href="./">Patient page</a>
+</main>
+<script>
+  const API_URL = 'https://script.google.com/macros/s/AKfycbyy_WutlceccRWhphVxbNyLijGEpbma9aZdDYvh_maxA5mS_9vZxHIZygmWDINPh7djFg/exec';
+  const $ = id => document.getElementById(id);
+  $('sid').value = localStorage.getItem('helixaStaffId') || ''; // the ID only, never the PIN
+  (localStorage.getItem('helixaStaffId') ? $('pin') : $('sid')).focus();
+
+  $('f').onsubmit = async ev => {
+    ev.preventDefault();
+    $('go').disabled = true;
+    $('go').textContent = 'Checking…';
+    $('err').hidden = true;
+    try {
+      // text/plain keeps this a "simple" request, so Apps Script needs no CORS preflight.
+      const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ action: 'staffLogin', staffId: $('sid').value, pin: $('pin').value }) });
+      const r = await res.json();
+      if (r.error) throw new Error(r.error);
+      localStorage.setItem('helixaStaffId', $('sid').value.trim());
+      location.href = r.url;
+    } catch (e) {
+      $('err').textContent = e.message || 'Could not connect. Please try again.';
+      $('err').hidden = false;
+      $('pin').value = '';
+    }
+    $('go').disabled = false;
+    $('go').textContent = 'Log in';
+  };
+</script>
+</body>
+</html>

@@ -9,11 +9,13 @@
   :root { --navy: #14317a; --blue: #1f5fc4; --green: #4caf2a; --ink: #1d2433; --muted: #5b6475; --line: #e3e7ef; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #f5f7fb; }
-  main { max-width: 440px; margin: 0 auto; padding: 24px 16px 48px; }
-  .logo { display: block; width: 100%; max-width: 360px; margin: 0 auto 24px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .bar { height: 6px; background: linear-gradient(90deg, var(--navy), var(--blue) 70%, var(--green)); }
+  main { max-width: 480px; margin: 0 auto; padding: 24px 16px 40px; }
+  .logo { display: block; width: 100%; max-width: 340px; margin: 0 auto 20px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin-bottom: 16px; }
   h1 { font-size: 20px; margin: 0 0 8px; color: var(--navy); }
-  h2 { font-size: 16px; margin: 24px 0 8px; color: var(--navy); }
+  h2 { font-size: 16px; margin: 20px 0 8px; color: var(--navy); }
+  .card > h2:first-child { margin-top: 0; }
   p { margin: 0 0 16px; color: var(--muted); line-height: 1.5; }
   label { display: block; font-weight: 600; margin-bottom: 8px; }
   input { width: 100%; font-size: 18px; padding: 12px; border: 1px solid #c9d0dc; border-radius: 8px; letter-spacing: 1px; }
@@ -25,11 +27,22 @@
   .file span { word-break: break-word; }
   .file button { width: auto; margin: 0; padding: 10px 16px; font-size: 14px; background: var(--green); }
   .pending { padding: 12px 0; border-top: 1px solid var(--line); color: var(--muted); }
-  footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 24px; }
+  .hello { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .hello p { margin: 0; font-size: 14px; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; color: var(--muted); line-height: 1.5; }
+  .steps b { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #eef2fa; color: var(--navy); text-align: center; line-height: 26px; font-size: 14px; }
+  .note { border-left: 3px solid var(--green); padding: 4px 0 4px 12px; margin: 0; font-size: 14px; }
+  .help { display: flex; gap: 12px; flex-wrap: wrap; }
+  .help a { flex: 1 1 140px; text-align: center; text-decoration: none; font-weight: 600; padding: 12px; border-radius: 8px; border: 1px solid var(--navy); color: var(--navy); }
+  .help a.wa { background: #25d366; border-color: #25d366; color: #fff; }
+  footer { text-align: center; font-size: 13px; color: var(--muted); line-height: 1.8; }
+  footer a { color: var(--muted); }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
+<div class="bar"></div>
 <main>
   <img class="logo" src="logo.png" alt="Helixa Diagnostics Services - Precision in Every Diagnosis">
 
@@ -48,8 +61,7 @@
   </form>
 
   <section class="card" id="docs" hidden>
-    <h1 id="hello"></h1>
-    <p id="custId"></p>
+    <div class="hello"><h1 id="hello"></h1><p id="custId"></p></div>
     <h2>Bill</h2>
     <div id="bill"></div>
     <h2>Test report</h2>
@@ -57,7 +69,30 @@
     <p class="error" id="docsError" role="alert" hidden></p>
   </section>
 
-  <footer>Helixa Diagnostics Services · Precision in Every Diagnosis.</footer>
+  <section class="card">
+    <h2>How to get your report</h2>
+    <ol class="steps">
+      <li><b>1</b><span>Open the link we sent you on WhatsApp.</span></li>
+      <li><b>2</b><span>Enter your registered mobile number.</span></li>
+      <li><b>3</b><span>View or download your bill and test report. We message you again when your report is ready.</span></li>
+    </ol>
+    <h2>Your reports are private</h2>
+    <p class="note">Your link works only with your registered mobile number, and is locked after repeated wrong attempts. Please don't share it with others.</p>
+  </section>
+
+  <section class="card">
+    <h2>Need help?</h2>
+    <p>Report not showing, or wrong details? Talk to us.</p>
+    <div class="help">
+      <a href="tel:+919442563337">Call us</a>
+      <a class="wa" href="https://wa.me/919442563337">WhatsApp us</a>
+    </div>
+  </section>
+
+  <footer>
+    Helixa Diagnostics Services · Precision in Every Diagnosis.<br>
+    <a href="staff.html">Staff login</a>
+  </footer>
 </main>
 
 <script>
