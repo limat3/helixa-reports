@@ -7,45 +7,46 @@
 <meta name="color-scheme" content="light dark">
 <title>Staff login | Helixa Diagnostics Services</title>
 <style>
-  :root {
-    --bg: #f5f5f7; --card: #fff; --ink: #1d1d1f; --muted: #6e6e73; --line: rgba(0,0,0,.09);
-    --accent: #0a5bd6; --btn: #0a5bd6; --soft: rgba(10,91,214,.1); --bad: #d70015; --field: #fff;
-    --shadow: 0 1px 2px rgba(0,0,0,.05), 0 10px 30px rgba(0,0,0,.06);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #161618; --card: #242427; --ink: #f5f5f7; --muted: #a1a1a6; --line: rgba(255,255,255,.12);
-      --accent: #4d9bff; --btn: #0a68e8; --soft: rgba(77,155,255,.16); --bad: #ff6b6b; --field: #1c1c1e; --shadow: 0 1px 2px rgba(0,0,0,.4); }
-  }
+  :root { --bg: #fff; --alt: #f6f8fb; --ink: #0f1b2d; --muted: #5b6678; --line: #e1e6ee; --navy: #14317a; --btn: #14317a; --accent: #14317a; --soft: #eef2fa; --green: #2e8b2a; --bad: #c4261d; --field: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0e141f; --alt: #121a28; --ink: #eef2f8; --muted: #9aa6b8; --line: #253148; --navy: #8fb2ff; --btn: #3f6fe0; --accent: #8fb2ff; --soft: #1a2538; --green: #55c24f; --bad: #ff7b72; --field: #0e141f; } }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font-size: 15px; letter-spacing: -.01em;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
-  main { width: 100%; max-width: 380px; padding: 24px 16px; }
-  .card { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 28px 24px 24px; text-align: center; }
-  .avatar { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: var(--soft); color: var(--accent); display: grid; place-items: center; }
-  h1 { font-size: 24px; letter-spacing: -.025em; margin: 0 0 4px; }
-  p { margin: 0 0 20px; color: var(--muted); }
-  form { text-align: left; }
-  label { display: block; font-weight: 600; font-size: 13px; margin: 14px 0 6px; }
-  input { width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
-    background: var(--field); color: var(--ink); transition: box-shadow .15s, border-color .15s; }
-  input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--soft); }
-  button { width: 100%; font: inherit; font-weight: 600; padding: 13px; margin-top: 22px; border: 0; border-radius: 12px; background: var(--btn); color: #fff; cursor: pointer; transition: transform .1s, filter .15s; }
-  button:hover { filter: brightness(1.08); } button:active { transform: scale(.98); }
-  button:disabled { opacity: .55; cursor: wait; }
-  .error { color: var(--bad); margin: 14px 0 0; font-size: 14px; text-align: center; }
-  .back { display: block; text-align: center; margin-top: 18px; font-size: 14px; color: var(--muted); text-decoration: none; }
-  .brand { text-align: center; margin-top: 18px; font-size: 13px; color: var(--muted); }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--alt); color: var(--ink); font-size: 16px; line-height: 1.6;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  header { background: var(--bg); border-bottom: 1px solid var(--line); height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+  .word { font-weight: 700; letter-spacing: .18em; font-size: 15px; color: var(--navy); text-decoration: none; }
+  .word span { font-weight: 400; letter-spacing: .02em; color: var(--muted); margin-left: 10px; font-size: 14px; }
+  header a.pp { font-size: 14px; color: var(--muted); text-decoration: none; }
+  main { flex: 1; width: 100%; max-width: 440px; margin: 0 auto; padding: 56px 20px 40px; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 36px 32px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--green); margin: 0 0 12px; }
+  h1 { font-size: 30px; line-height: 1.15; letter-spacing: -.03em; font-weight: 600; margin: 0 0 6px; }
+  p.sub { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+  label { display: block; font-weight: 600; font-size: 13px; margin: 20px 0 8px; }
+  input { width: 100%; font: inherit; font-size: 17px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--ink); transition: border-color .15s; }
+  input:hover { border-color: var(--muted); } input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--soft); }
+  button { width: 100%; font: inherit; font-weight: 600; font-size: 16px; padding: 14px; margin-top: 24px; border: 0; border-radius: 6px; background: var(--btn); color: #fff; cursor: pointer; transition: opacity .15s; }
+  button:hover { opacity: .9; } button:disabled { opacity: .5; cursor: wait; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .error { color: var(--bad); margin: 14px 0 0; font-size: 14px; }
+
+  .credit { text-align: center; padding: 40px 20px 36px; background: var(--bg); border-top: 1px solid var(--line); position: relative; }
+  .credit::before { content: ""; position: absolute; top: -1px; left: 50%; width: 72px; height: 2px; margin-left: -36px; background: linear-gradient(90deg, var(--navy), var(--green)); }
+  .credit .cl { display: block; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .credit b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin: 6px 0 2px; color: var(--navy); }
+  .credit .cs { display: block; font-size: 14px; color: var(--muted); font-style: italic; }
+  .credit .cc { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .credit .cc a { font-size: 14px; font-weight: 500; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; transition: border-color .15s, color .15s; }
+  .credit .cc a:hover { border-color: var(--accent); color: var(--accent); }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
+<header><a class="word" href="./">HELIXA<span>Diagnostics Services</span></a><a class="pp" href="./">Patient page</a></header>
 <main>
   <div class="card">
-    <div class="avatar" aria-hidden="true">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-    </div>
+    <p class="eyebrow">Staff only</p>
     <h1>Staff login</h1>
-    <p>Helixa Diagnostics Services</p>
+    <p class="sub">Sign in to upload reports, release them and send messages.</p>
     <form id="f">
       <label for="sid">Staff ID</label>
       <input id="sid" autocomplete="username" autocapitalize="characters" required>
@@ -55,8 +56,8 @@
       <p class="error" id="err" role="alert" hidden></p>
     </form>
   </div>
-  <a class="back" href="./">Patient page</a>
 </main>
+<div class="credit"><div><span class="cl">Website developed by</span><b>Tamilselvan N</b><span class="cs">Contact for all business solutions</span><div class="cc"><a href="tel:+918489893397">8489893397</a><a href="mailto:itamilselvannts@gmail.com">itamilselvannts@gmail.com</a></div></div></div>
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbyy_WutlceccRWhphVxbNyLijGEpbma9aZdDYvh_maxA5mS_9vZxHIZygmWDINPh7djFg/exec';
   const $ = id => document.getElementById(id);

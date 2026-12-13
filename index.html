@@ -77,11 +77,26 @@
   .secure { display: flex; gap: 12px; align-items: flex-start; }
   .secure svg { flex: none; color: var(--green); margin-top: 3px; }
 
+  .credit { text-align: center; padding: 44px 0 40px; border-top: 1px solid var(--line); position: relative; }
+  .credit::before { content: ""; position: absolute; top: -1px; left: 50%; width: 72px; height: 2px; margin-left: -36px; background: linear-gradient(90deg, var(--navy), var(--green)); }
+  .credit .cl { display: block; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .credit b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin: 6px 0 2px; color: var(--navy); }
+  .credit .cs { display: block; font-size: 14px; color: var(--muted); font-style: italic; }
+  .credit .cc { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .credit .cc a { font-size: 14px; font-weight: 500; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; transition: border-color .15s, color .15s; }
+  .credit .cc a:hover { border-color: var(--accent); color: var(--accent); }
   footer { border-top: 1px solid var(--line); background: var(--alt); }
   footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 24px; font-size: 13px; color: var(--muted); }
   footer a { color: var(--muted); }
 
+  body.done .intro, body.done .band { display: none; }
+  body.done .hero .wrap { grid-template-columns: minmax(0, 680px); justify-content: center; padding-top: 48px; padding-bottom: 48px; }
+  body.done .panel { padding: 40px; }
+  body.done .panel h2 { font-size: 30px; }
+  .secure-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 18px; }
+  body.done .file { padding: 18px 0; } body.done .file .n { font-size: 16px; }
   @media (max-width: 820px) {
+    body.done .panel { padding: 24px; } body.done .panel h2 { font-size: 26px; }
     .hero .wrap { grid-template-columns: 1fr; gap: 36px; padding-top: 40px; padding-bottom: 40px; }
     .steps { grid-template-columns: 1fr; gap: 28px; }
     .two { grid-template-columns: 1fr; gap: 0; }
@@ -98,7 +113,7 @@
 </div></header>
 
 <div class="hero"><div class="wrap">
-  <div>
+  <div class="intro">
     <img class="logo" src="logo.png" alt="Helixa Diagnostics Services - Precision in Every Diagnosis">
     <p class="eyebrow">Patient portal</p>
     <h1>Your results, in one secure place.</h1>
@@ -121,6 +136,7 @@
     </form>
 
     <div id="docs" hidden>
+      <span class="secure-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Verified, secure session</span>
       <p class="id" id="custId"></p>
       <h2 id="hello"></h2>
       <h3>Bill</h3>
@@ -132,7 +148,7 @@
   </div>
 </div></div>
 
-<section class="band"><div class="wrap">
+<section class="band" id="how"><div class="wrap">
   <p class="label">How it works</p>
   <ol class="steps">
     <li><b>01</b><span>Open the link we sent you on WhatsApp.</span></li>
@@ -160,6 +176,7 @@
 </div></div>
 <div style="height:64px"></div>
 
+<div class="credit"><div class="wrap"><span class="cl">Website developed by</span><b>Tamilselvan N</b><span class="cs">Contact for all business solutions</span><div class="cc"><a href="tel:+918489893397">8489893397</a><a href="mailto:itamilselvannts@gmail.com">itamilselvannts@gmail.com</a></div></div></div>
 <footer><div class="wrap">
   <span>Helixa Diagnostics Services · Precision in Every Diagnosis</span>
   <a href="staff.html">Staff login</a>
@@ -246,6 +263,8 @@
       renderFiles($('report'), r.report, 'Your report is not ready yet. We will send you a WhatsApp message when it is ready.');
       $('verify').hidden = true;
       $('docs').hidden = false;
+      document.body.classList.add('done');
+      scrollTo(0, 0);
     } catch (e) {
       showError($('verifyError'), e.message || 'Could not connect. Please check your internet and try again.');
     }
