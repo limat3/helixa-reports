@@ -1,0 +1,5 @@
+# Only the public patient page is published. Never commit apps-script, notes or data.
+*
+!.gitignore
+!index.html
+!logo.png

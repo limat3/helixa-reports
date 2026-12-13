@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your Reports | Helixa Diagnostics Services</title>
+<style>
+  :root { --navy: #14317a; --blue: #1f5fc4; --green: #4caf2a; --ink: #1d2433; --muted: #5b6475; --line: #e3e7ef; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #f5f7fb; }
+  main { max-width: 440px; margin: 0 auto; padding: 24px 16px 48px; }
+  .logo { display: block; width: 100%; max-width: 360px; margin: 0 auto 24px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  h1 { font-size: 20px; margin: 0 0 8px; color: var(--navy); }
+  h2 { font-size: 16px; margin: 24px 0 8px; color: var(--navy); }
+  p { margin: 0 0 16px; color: var(--muted); line-height: 1.5; }
+  label { display: block; font-weight: 600; margin-bottom: 8px; }
+  input { width: 100%; font-size: 18px; padding: 12px; border: 1px solid #c9d0dc; border-radius: 8px; letter-spacing: 1px; }
+  input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  button { width: 100%; font-size: 16px; font-weight: 600; padding: 14px; margin-top: 16px; border: 0; border-radius: 8px; background: var(--navy); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .error { color: #b3261e; margin: 12px 0 0; }
+  .file { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .file span { word-break: break-word; }
+  .file button { width: auto; margin: 0; padding: 10px 16px; font-size: 14px; background: var(--green); }
+  .pending { padding: 12px 0; border-top: 1px solid var(--line); color: var(--muted); }
+  footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 24px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.png" alt="Helixa Diagnostics Services - Precision in Every Diagnosis">
+
+  <div class="card" id="noLink" hidden>
+    <h1>Open your report link</h1>
+    <p>Please use the link we sent you on WhatsApp to view your bill and reports.</p>
+  </div>
+
+  <form class="card" id="verify" hidden>
+    <h1>View your bill and reports</h1>
+    <p>Enter the mobile number you gave us at registration.</p>
+    <label for="mobile">Mobile number</label>
+    <input id="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required pattern="[0-9 +\-]{10,15}">
+    <button id="go">View</button>
+    <p class="error" id="verifyError" role="alert" hidden></p>
+  </form>
+
+  <section class="card" id="docs" hidden>
+    <h1 id="hello"></h1>
+    <p id="custId"></p>
+    <h2>Bill</h2>
+    <div id="bill"></div>
+    <h2>Test report</h2>
+    <div id="report"></div>
+    <p class="error" id="docsError" role="alert" hidden></p>
+  </section>
+
+  <footer>Helixa Diagnostics Services · Precision in Every Diagnosis.</footer>
+</main>
+
+<script>
+  // Paste the Apps Script web app URL here (see SETUP.md).
+  const API_URL = 'https://script.google.com/macros/s/AKfycbztoDuNFXHl9Cc8A-eaive28dFhR-kOaUo2kQYDbceWbzcB3y_DKxmydgHptRvVZJFCbw/exec';
+
+  const $ = id => document.getElementById(id);
+  const token = new URLSearchParams(location.search).get('t');
+  let mobile = '';
+
+  // text/plain keeps this a "simple" request, so Apps Script needs no CORS preflight.
+  async function api(body) {
+    const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) });
+    if (!res.ok) throw new Error('Network error');
+    return res.json();
+  }
+
+  function showError(el, msg) { el.textContent = msg; el.hidden = !msg; }
+
+  function renderFiles(box, files, emptyText) {
+    box.replaceChildren();
+    if (!files.length) {
+      const p = document.createElement('div');
+      p.className = 'pending';
+      p.textContent = emptyText;
+      box.append(p);
+      return;
+    }
+    files.forEach(f => {
+      const row = document.createElement('div');
+      row.className = 'file';
+      const name = document.createElement('span');
+      name.textContent = f.name;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'Download';
+      btn.onclick = () => download(f, btn);
+      row.append(name, btn);
+      box.append(row);
+    });
+  }
+
+  async function download(f, btn) {
+    btn.disabled = true;
+    btn.textContent = 'Loading…';
+    showError($('docsError'), '');
+    try {
+      const r = await api({ action: 'file', t: token, m: mobile, id: f.id });
+      if (r.error) throw new Error(r.error);
+      const bytes = Uint8Array.from(atob(r.data), c => c.charCodeAt(0));
+      const url = URL.createObjectURL(new Blob([bytes], { type: r.mime }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = r.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (e) {
+      showError($('docsError'), e.message || 'Could not download. Please try again.');
+    }
+    btn.disabled = false;
+    btn.textContent = 'Download';
+  }
+
+  $('verify').onsubmit = async ev => {
+    ev.preventDefault();
+    const btn = $('go');
+    btn.disabled = true;
+    btn.textContent = 'Checking…';
+    showError($('verifyError'), '');
+    try {
+      mobile = $('mobile').value;
+      const r = await api({ action: 'list', t: token, m: mobile });
+      if (r.error) throw new Error(r.error);
+      $('hello').textContent = 'Hello ' + r.name;
+      $('custId').textContent = 'Customer ID: ' + r.customerId;
+      renderFiles($('bill'), r.bill, 'Your bill is not uploaded yet.');
+      renderFiles($('report'), r.report, 'Your report is not ready yet. We will send you a WhatsApp message when it is ready.');
+      $('verify').hidden = true;
+      $('docs').hidden = false;
+    } catch (e) {
+      showError($('verifyError'), e.message || 'Could not connect. Please check your internet and try again.');
+    }
+    btn.disabled = false;
+    btn.textContent = 'View';
+  };
+
+  (token ? $('verify') : $('noLink')).hidden = false;
+</script>
+</body>
+</html>
